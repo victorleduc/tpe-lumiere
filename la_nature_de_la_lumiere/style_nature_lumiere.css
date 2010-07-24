@@ -1,0 +1,363 @@
+﻿html{
+	background: url("../images/fond.jpg");
+	}
+body{
+	margin-top: 0;
+	}
+div#all{
+	margin: 0 auto;
+	width: 950px;	
+	}
+div#header{
+	width: 950px;
+	height: 200px;
+	}
+div#global{
+	position: relative;
+	}
+	div#center{
+		background: url("../images/center.jpg");
+		width: 950px;
+		min-height: 200px;
+		overflow: auto;
+		padding-top: 0;
+		}
+		div#left{
+			width: 248px;
+			float: left;
+			margin-left: 6px;
+			}
+			div#menu {
+				text-align: center;
+				background-color: #ffc66f;
+				width: 248px;
+				float: left;
+				min-height: 270px;
+				font-size: 15px;
+				}
+				#navigation {
+					margin: 0;
+					padding: 0;
+					list-style: none;
+					background: #000;
+					color: #000;
+					font: 0.8em Verdana, Arial;
+					float: left;
+					text-decoration:none;
+					width: 248px;
+					}
+				#navigation a, #navigation span {
+					display: block;
+					padding: 4px 10px;
+					color: #fff;
+					text-decoration:none;
+					background: #000 url("../images/menu/normal.png") left bottom no-repeat;
+					height: 32px;
+					}
+				#navigation .sommaire a, #navigation .sommaire span {
+					background-image: url("../images/menu/sommaire.png");
+					height: 10px;
+					}
+				#navigation .toggleSubMenu a, #navigation .toggleSubMenu span {
+					background-image: url("../images/menu/%2b.png");
+					height: 32px;
+					}
+				#navigation .open a, #navigation .open span {
+					background-image: url("../images/menu/-.png");
+					height: 32px;
+					}
+				#navigation a:hover, #navigation a:focus, #navigation a:active {
+					text-decoration: none;
+					}
+				#navigation .subMenu {
+					font-size: .8em;
+					background: #ccc url("../images/menu/sub.png") 0 0 repeat-x;
+					font-size: .9em;
+					margin: 0;
+					padding: 0;
+					border-bottom: 1px solid #666;			
+					list-style: none;
+					}
+
+				#navigation ul.subMenu a {
+					background: none;
+					padding: 3px 20px;
+					}
+		div#right{
+			width: 654px;
+			float: right;
+			margin-left: 30px;
+			margin-right: 12px;
+			text-align: center;
+			}
+			a img{
+				border:0;
+				}
+			div#partie{
+				font-family: garamond, Verdana, arial, san-serif;
+				font-size: 35px;
+				font-weight: bold;
+				}
+			div#titre{
+				font-family: garamond, Verdana, arial, san-serif;
+				font-size: 28px;
+				font-weight: bold;
+				}
+			div#sommaire{
+				font-size: 18px;
+				font-weight:bold;
+				font-style:italic;
+				}
+			div#legende{
+				font-style:italic;
+				font-size: 12px;
+				text-align: center;
+				}
+			div#st{
+				margin-left:10px;
+				float: left;
+				}	
+			div#sst{
+				margin-left:20px;
+				float: left;
+				}
+			div#ssst{
+				margin-left:25px;
+				float: left;
+				}
+			div#sous_titre{
+				font-size: 21px;
+				font-weight:bold;
+				text-align: left;	
+				float: left;
+				}
+			div#sous_sous_titre{
+				font-size: 18px;
+				font-weight:bold;
+				text-align: left;	
+				float: left;
+				}
+			div#sous_sous_sous_titre{
+				font-size: 16px;
+				font-weight:bold;
+				text-align: left;	
+				float: left;
+				}
+			div#al{
+				margin-left:30px;
+				float: left;
+				}
+			div#text{
+				font-size: 15px;
+				text-align: justify;
+				font-weight: bold;
+				float: left;
+				}
+			div#conclusion{
+				font-size: 40px;
+				text-align: center;
+				font-weight: bold;
+				float: left;
+				font-family: garamond, Verdana, arial, san-serif;
+				}
+			div#text_gras{
+				font-size: 17px;
+				font-weight:bold;
+				float: left;
+				text-align: justify;
+				}
+			div#citation{
+				font-style: italic;
+				font-size: 18px;
+				}
+			div#imgnature1{
+				float: left;
+				margin-left: 70px;
+				}
+			div#imgnature2{
+				float: right;
+				margin-right: 70px;
+				}
+			div#imgnature3{
+				float: left;
+				margin-left: 70px;
+				}
+			div#text3{
+				font-size: 15px;
+				text-align: justify;
+				font-weight: bold;
+				float: right;
+				margin-right: 20px;
+				width: 290px;
+				}
+			div#imgnature4{
+				float: right;
+				margin-right: 70px;
+				}
+			div#imgnature5{
+				float: left;
+				margin-left: 20px;
+				}
+			div#imgnature6{
+				float: left;
+				margin-left: 50px;
+				}
+			div#imgnature7{
+				float: right;
+				margin-right: 60px;
+				}
+			div#imgnature8{
+				float: left;
+				margin-left: 30px;
+				}
+			div#imgnature9{
+				float: right;
+				margin-right: 30px;
+				}
+			div#imgnature10{
+				float: left;
+				padding-left: 100px;
+				}
+			div#imgnature11{
+				float: left;
+				padding-left: 50px;
+				}
+			div#text4{
+				font-size: 15px;
+				text-align: justify;
+				font-weight: bold;
+				float: right;
+				margin-right: 50px;
+				width: 330px;
+				}
+			div#imgnature12{
+				float: left;
+				padding-left: 45px;
+				}
+			div#imgnature13{
+				float: left;
+				padding-left: 30px;
+				}
+			div#imgnature14{
+				float: right;
+				padding-right: 30px;
+				}
+			div#text5{
+				font-size: 15px;
+				text-align: justify;
+				font-weight: bold;
+				float: right;
+				margin-right: 30px;
+				width: 300px;
+				}
+			div#text6{
+				font-size: 15px;
+				text-align: justify;
+				font-weight: bold;
+				float: left;
+				margin-left: 30px;
+				width: 300px;
+				}
+			div#imgnature15{
+				float: left;
+				padding-left: 20px;
+				}
+			div#text7{
+				font-size: 15px;
+				text-align: justify;
+				font-weight: bold;
+				float: right;
+				margin-right: 20px;
+				width: 270px;
+				}
+			div#imgnature16{
+				float: left;
+				padding-left: 8px;
+				}
+			div#imgnature17{
+				float: right;
+				padding-right: 8px;
+				}
+			div#imgnature18{
+				float: left;
+				padding-left: 8px;
+				}
+			div#imgnature19{
+				float: right;
+				padding-right: 8px;
+				}
+			div#imgnature20{
+				float: left;
+				padding-left: 20px;
+				}
+			div#imgnature21{
+				float: right;
+				padding-right: 20px;
+				}
+			div#imgnature22{
+				float: left;
+				padding-left: 30px;
+				}
+			div#imgnature23{
+				float: right;
+				padding-right: 30px;
+				}
+			div#imgnature24{
+				float: left;
+				padding-left: 20px;
+				}
+			div#imgnature25{
+				float: right;
+				padding-right: 20px;
+				}
+			div#imgnature26{
+				float: left;
+				padding-left: 75px;
+				}
+			div#imgnature27{
+				float: left;
+				padding-left: 50px;
+				}
+			div#imgnature28{
+				float: right;
+				padding-right: 50px;
+				}
+			div#imgnature29{
+				float: left;
+				padding-left: 50px;
+				}
+			div#imgnature30{
+				float: right;
+				padding-right: 50px;
+				}
+			div#imgnature31{
+				float: left;
+				padding-left: 110px;
+				}
+			div#imgnature32{
+				float: left;
+				padding-left: 60px;
+				}			
+			div#imgnature34{
+				float: left;
+				padding-left: 282px;
+				clear: both;
+				}
+			div#imgnature35{
+				float: left;
+				padding-left: 227px;
+				clear: both;
+				}
+			div#imgnature36{
+				float: left;
+				padding-left: 259px;
+				clear: both;
+				}
+	div#footer{
+		background: url("../images/footer.jpg");
+		width: 950px;
+		height: 45px;
+		clear: both;
+		left: 0px;
+		bottom: 0px;
+		}
