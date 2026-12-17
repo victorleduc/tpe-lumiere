@@ -2,15 +2,17 @@
   var css = [
     '.flvm-root{position:relative;width:640px;height:480px;background:#665ec3;user-select:none;-webkit-user-select:none;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;line-height:normal;text-align:left;}',
     '.flvm-root *{box-sizing:border-box;}',
-    '.flvm-bg{position:relative;width:640px;height:480px;border-radius:5px;background:linear-gradient(180deg,#54509d 0%,#8685e2 100%);overflow:hidden;}',
-    '.flvm-vidwrap{position:absolute;left:5px;top:5px;width:630px;height:470px;background:#000000;overflow:hidden;cursor:pointer;}',
-    '.flvm-vid{display:block;width:630px;height:470px;object-fit:contain;background:#000000;}',
-    '.flvm-iconplay{position:absolute;left:290px;top:210px;width:50px;height:50px;border-radius:10px;background:rgba(0,0,0,0.5);cursor:pointer;display:flex;align-items:center;justify-content:center;}',
+    '.flvm-bg{position:relative;width:100%;height:100%;border-radius:5px;background:linear-gradient(180deg,#54509d 0%,#8685e2 100%);overflow:hidden;}',
+    '.flvm-vidwrap{position:absolute;left:5px;top:5px;right:5px;bottom:5px;background:#000000;overflow:hidden;cursor:pointer;}',
+    '.flvm-vid{display:block;width:100%;height:100%;object-fit:contain;background:#000000;}',
+    '.flvm-iconplay{position:absolute;left:50%;top:50%;margin-left:-25px;margin-top:-25px;width:50px;height:50px;border-radius:10px;background:rgba(0,0,0,0.5);cursor:pointer;display:flex;align-items:center;justify-content:center;}',
     '.flvm-iconplay.is-hidden{display:none;}',
-    '.flvm-bar{position:absolute;left:5px;bottom:5px;width:630px;height:20px;background:#b4b4ff;display:flex;align-items:center;z-index:2;}',
+    '.flvm-bar{position:absolute;left:5px;right:5px;bottom:5px;height:20px;background:#b4b4ff;display:flex;align-items:center;z-index:2;}',
     '.flvm-btn{width:26px;height:20px;border:0;padding:0;margin:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 26px;outline:none;}',
     '.flvm-btn svg path,.flvm-btn svg rect,.flvm-btn svg polygon{fill:#55519d;}',
+    '.flvm-btn svg .flvm-stroke{fill:none;stroke:#55519d;}',
     '.flvm-btn:hover svg path,.flvm-btn:hover svg rect,.flvm-btn:hover svg polygon{fill:#e37721;}',
+    '.flvm-btn:hover svg .flvm-stroke{fill:none;stroke:#e37721;}',
     '.flvm-stop.is-disabled{opacity:0.3;cursor:default;}',
     '.flvm-stop.is-disabled:hover svg rect{fill:#55519d;}',
     '.flvm-sep{width:2px;height:16px;flex:0 0 2px;background:linear-gradient(90deg,rgba(204,204,204,0.5) 0 1px,rgba(102,102,102,0.5) 1px 2px);}',
@@ -19,7 +21,9 @@
     '.flvm-track{position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(180deg,rgba(102,102,102,0.25) 0 1px,rgba(204,204,204,0.25) 1px 2px);}',
     '.flvm-loading{position:absolute;left:0;top:10px;height:2px;width:0;background:rgba(0,0,0,0.75);pointer-events:none;}',
     '.flvm-thumb{position:absolute;left:0;top:5px;width:20px;height:10px;border-radius:4px;background:linear-gradient(180deg,#55519d 20%,#6868be 60%);cursor:pointer;}',
-    '.flvm-thumb:hover,.flvm-thumb.is-drag{background:#e37721;}'
+    '.flvm-thumb:hover,.flvm-thumb.is-drag{background:#e37721;}',
+    '.flvm-root:fullscreen{width:100vw;height:100vh;background:#000000;}',
+    '.flvm-root:fullscreen .flvm-bg{border-radius:0;}'
   ].join('');
 
   function injectCss() {
@@ -68,6 +72,14 @@
             '<div class="flvm-loading"></div>' +
             '<div class="flvm-thumb"></div>' +
           '</div>' +
+          '<div class="flvm-sep"></div>' +
+          '<button type="button" class="flvm-btn flvm-fs" title="Plein écran" aria-label="Plein écran">' +
+            '<svg width="14" height="14" viewBox="-1 -1 14 14">' +
+              '<rect class="flvm-stroke" x="0" y="0" width="12" height="12" stroke-width="1"/>' +
+              '<polyline class="flvm-stroke" points="6,4 9,4 9,7" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>' +
+              '<line class="flvm-stroke" x1="9" y1="4" x2="4" y2="9" stroke-width="1.8" stroke-linecap="square"/>' +
+            '</svg>' +
+          '</button>' +
         '</div>' +
       '</div>';
 
@@ -78,6 +90,7 @@
     var icoPlay = container.querySelector('.flvm-ico-play');
     var icoPause = container.querySelector('.flvm-ico-pause');
     var btnStop = container.querySelector('.flvm-stop');
+    var btnFs = container.querySelector('.flvm-fs');
     var timeEl = container.querySelector('.flvm-time');
     var slider = container.querySelector('.flvm-slider');
     var loadingBar = container.querySelector('.flvm-loading');
@@ -124,15 +137,24 @@
       updateUi();
     }
 
-    btnPlay.addEventListener('click', togglePlay);
-    vidWrap.addEventListener('click', togglePlay);
-    vidWrap.addEventListener('dblclick', function () {
-      if (document.fullscreenElement) {
-        document.exitFullscreen();
+    function toggleFullscreen() {
+      var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsEl) {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
       } else if (container.requestFullscreen) {
         container.requestFullscreen();
+      } else if (container.webkitRequestFullscreen) {
+        container.webkitRequestFullscreen();
+      } else if (vid.webkitEnterFullscreen) {
+        vid.webkitEnterFullscreen();
       }
-    });
+    }
+
+    btnPlay.addEventListener('click', togglePlay);
+    vidWrap.addEventListener('click', togglePlay);
+    vidWrap.addEventListener('dblclick', toggleFullscreen);
+    btnFs.addEventListener('click', toggleFullscreen);
 
     btnStop.addEventListener('click', function () {
       if (stopped && vid.paused) return;
@@ -173,6 +195,8 @@
       }
     });
 
+    document.addEventListener('fullscreenchange', updateUi);
+    window.addEventListener('resize', updateUi);
     vid.addEventListener('play', updateUi);
     vid.addEventListener('pause', updateUi);
     vid.addEventListener('timeupdate', updateUi);
