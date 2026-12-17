@@ -23,6 +23,13 @@ async function handle(request, env) {
     url.hostname = "tpe-lumiere.fr";
     url.protocol = "https:";
     url.port = "";
+    if (url.pathname === "/index-2.html" || url.pathname === "/index.html") {
+      url.pathname = "/";
+    }
+    return Response.redirect(url.toString(), 301);
+  }
+  if (url.pathname === "/index-2.html" || url.pathname === "/index.html") {
+    url.pathname = "/";
     return Response.redirect(url.toString(), 301);
   }
   if (url.pathname.endsWith("/")) {
