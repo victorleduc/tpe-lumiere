@@ -125,7 +125,7 @@ div#global{
 					height: 10px;
 					}
 				#navigation .toggleSubMenu a, #navigation .toggleSubMenu span {
-					background-image: url("../images/menu/%2b.png");
+					background-image: url("../images/menu/%2B.png");
 					height: 32px;
 					}
 				#navigation .open a, #navigation .open span {
