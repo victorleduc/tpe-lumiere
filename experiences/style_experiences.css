@@ -143,6 +143,7 @@ div#global{
 					padding: 0;
 					border-bottom: 1px solid #666;			
 					list-style: none;
+					display: none;
 					}
 
 				#navigation ul.subMenu a {
