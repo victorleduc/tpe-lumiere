@@ -26,3 +26,13 @@ Les dates des fichiers conservés dans l'archive d'origine permettent de retrace
 - **24 juillet 2010 (17h05 à 17h09) :** ajout à la main de `playlist.xml`, des 4 fichiers MP3 et de `experience3.flv`. C'est la date du fichier le plus récent de l'archive, retenue comme date du premier commit de ce dépôt pour figer l'état complet de 2010.
 
 Le site est volontairement conservé dans son style d'époque (2010) par nostalgie. En 2026, les deux lecteurs Flash ont été reconstruits à l'identique en HTML5 afin de fonctionner sur les navigateurs modernes.
+
+## Modernisation technique (2026)
+
+L'objectif de la remise à niveau de 2026 était simple : garder intact le design de 2010 tout en rendant le site propre, sécurisé en HTTPS et entièrement fonctionnel sur les navigateurs actuels.
+
+- **Nettoyage d'anciens vestiges :** suppression de l'ancien compteur **ABCompteur** (chargé en HTTP et devenu source de pop-ups publicitaires) ainsi que des commentaires HTML laissés par HTTrack. En revanche, les liens externes cassés de `sources.html` ont été volontairement laissés tels quels pour le côté archive d'époque.
+- **Hygiène web et hébergement :** ajout d'un `robots.txt`, d'un `sitemap.xml` (listant les 28 vraies pages), d'un favicon rétro (un « c » en Garamond pêche sur fond indigo, clin d'œil à la vitesse de la lumière), et migration vers **Cloudflare Workers** avec déploiement automatique via GitHub Actions et statistiques **Cloudflare Web Analytics** sans cookies.
+- **Reconstruction au pixel près des deux lecteurs Flash :** Flash n'étant plus supporté depuis 2020, les deux fichiers d'origine (`dewplayer-playlist.swf` et `player_flv_maxi.swf`, conservés dans le dépôt) ont été exécutés dans l'émulateur Flash **Ruffle** et décompilés pour extraire leurs dimensions, dégradés, icônes, couleurs de survol et comportements exacts, puis reconstruits en HTML5/CSS/JS :
+  - **Lecteur audio (Dewplayer Playlist) :** lit directement `playlist.xml` et les 4 MP3 d'origine dans l'ordre exact, avec boucle automatique et affichage du temps. Comme les navigateurs modernes bloquent la lecture audio automatique sans interaction, le lecteur tente le lancement au chargement puis démarre automatiquement au tout premier clic ou à la première touche sur la page.
+  - **Lecteur vidéo (`player_flv_maxi`) :** la vidéo `experience3.flv` a été convertie en `experience3.mp4` (H.264 avec `faststart`, tout en conservant le `.flv` d'origine dans le dépôt), et le lecteur HTML5 reproduit la bordure dégradée violette de 5 px, l'icône de lecture centrée à 50 % d'opacité, la barre de contrôle lavande, les séparateurs, le curseur et le survol orange d'époque.
