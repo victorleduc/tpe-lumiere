@@ -1,21 +1,30 @@
-async function withCharset(resp) {
-  const ct = resp.headers.get("content-type") || "";
+async function withHeaders(resp, pathname) {
+  const h = new Headers(resp.headers);
+  const ct = h.get("content-type") || "";
   if (/^text\/(html|css)|javascript/.test(ct) && !/charset/i.test(ct)) {
-    const h = new Headers(resp.headers);
     h.set("content-type", ct + "; charset=utf-8");
-    return new Response(resp.body, { status: resp.status, headers: h });
   }
-  return resp;
+  if (resp.status === 200) {
+    if (pathname.startsWith("/fonts/")) {
+      h.set("cache-control", "public, max-age=31536000, immutable");
+    } else if (
+      pathname.startsWith("/images/") ||
+      /\.(mp3|mp4|flv|swf|ico)$/i.test(pathname)
+    ) {
+      h.set("cache-control", "public, max-age=604800");
+    }
+  }
+  return new Response(resp.body, { status: resp.status, headers: h });
 }
 
 export default {
   async fetch(request, env) {
-    return withCharset(await handle(request, env));
+    const url = new URL(request.url);
+    return withHeaders(await handle(request, env, url), url.pathname);
   },
 };
 
-async function handle(request, env) {
-  const url = new URL(request.url);
+async function handle(request, env, url) {
   if (
     url.hostname === "www.tpe-lumiere.fr" ||
     (url.hostname === "tpe-lumiere.fr" && url.protocol === "http:")
