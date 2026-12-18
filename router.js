@@ -160,11 +160,13 @@
 
   function onReady() {
     var cur = normalizePath(window.location.pathname);
-    setTimeout(function () { syncMenu(cur); }, 0);
+    syncMenu(cur);
     loadRoutes();
   }
 
-  if (document.readyState === 'loading') {
+  if (window.jQuery) {
+    window.jQuery(document).ready(onReady);
+  } else if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', onReady);
   } else {
     onReady();
