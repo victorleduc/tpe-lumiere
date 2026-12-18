@@ -225,7 +225,7 @@
           var tit = nodes[i].querySelector('title');
           if (loc && loc.textContent) {
             tracks.push({
-              location: loc.textContent.trim(),
+              location: (function(u){ return (u.indexOf('/') === 0 || /^https?:\/\//i.test(u)) ? u : '/' + u; })(loc.textContent.trim()),
               title: tit && tit.textContent ? tit.textContent.trim() : loc.textContent.trim()
             });
           }

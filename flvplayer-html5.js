@@ -44,6 +44,8 @@
   }
 
   function initPlayer(container) {
+    if (container.getAttribute('data-flvplayer-ready') === '1') return;
+    container.setAttribute('data-flvplayer-ready', '1');
     injectCss();
     var src = container.getAttribute('data-src') || 'experience3.mp4';
     container.classList.add('flvm-root');
@@ -213,6 +215,7 @@
     var els = document.querySelectorAll('[data-flvplayer]');
     for (var i = 0; i < els.length; i++) initPlayer(els[i]);
   }
+  window.initFlvPlayers = boot;
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {
