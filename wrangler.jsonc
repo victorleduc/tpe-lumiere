@@ -9,7 +9,7 @@
     { "pattern": "www.tpe-lumiere.fr", "custom_domain": true }
   ],
   "assets": {
-    "directory": ".",
+    "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": true,
     "html_handling": "none",
