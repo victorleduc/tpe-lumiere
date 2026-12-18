@@ -1,5 +1,7 @@
 # TPE La Lumière
 
+**Français** | [English](README.en.md)
+
 [tpe-lumiere.fr](https://tpe-lumiere.fr/)
 
 Mon tout premier site web, créé au lycée en Première S (2009-2010) avec Raphaël et Maxime pour notre TPE sur la lumière et la mesure de sa vitesse.
@@ -61,5 +63,6 @@ L'objectif de la remise à niveau de 2026 était simple : garder intact le desig
 ├── worker/index.js   # Worker Cloudflare : URLs propres, redirections 301, SSR léger, support Range (206)
 ├── wrangler.jsonc    # Configuration Wrangler (assets servis depuis ./public)
 ├── README.md
+├── README.en.md
 └── .gitignore        # Ignore l'état local de Wrangler (.wrangler/)
 ```
