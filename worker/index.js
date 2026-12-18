@@ -141,13 +141,84 @@ const ROUTES = {
   }
 };
 
+// Workers Static Assets ignore the Range header and answer 200 with the whole
+// file, which makes <video>/<audio> non-seekable (seeking jumps back to 0).
+// Serve media files ourselves with proper byte-range (206) support.
+const MEDIA_RE = /\.(mp4|mp3|m4a|webm|ogg|flv)$/i;
+
+function parseRange(header, size) {
+  if (!header) return null;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!m || (m[1] === "" && m[2] === "")) return null; // invalid or multi-range: full 200
+  let start, end;
+  if (m[1] === "") {
+    const suffix = Number(m[2]);
+    if (suffix === 0 || size === 0) return "unsatisfiable";
+    start = Math.max(0, size - suffix);
+    end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  if (start >= size || start > end) return "unsatisfiable";
+  return { start, end };
+}
+
+async function serveMedia(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return env.ASSETS.fetch(request);
+  }
+  // Fresh GET without the client's Range / validators so we always get the full body.
+  const asset = await env.ASSETS.fetch(
+    new Request(request.url, { method: "GET" })
+  );
+  if (asset.status !== 200) return asset;
+
+  const body = await asset.arrayBuffer();
+  const size = body.byteLength;
+  const headers = new Headers(asset.headers);
+  headers.delete("content-encoding");
+  headers.set("accept-ranges", "bytes");
+
+  let rangeHeader = request.headers.get("range");
+  const ifRange = request.headers.get("if-range");
+  if (rangeHeader && ifRange) {
+    const etag = headers.get("etag");
+    if (!etag || ifRange.trim() !== etag) rangeHeader = null;
+  }
+  const range = parseRange(rangeHeader, size);
+  const head = request.method === "HEAD";
+
+  if (range === "unsatisfiable") {
+    headers.set("content-range", "bytes */" + size);
+    headers.set("content-length", "0");
+    return new Response(null, { status: 416, headers });
+  }
+  if (!range) {
+    const inm = request.headers.get("if-none-match");
+    const etag = headers.get("etag");
+    if (inm && etag && inm.split(",").some((t) => t.trim() === etag || t.trim() === "*")) {
+      headers.delete("content-length");
+      return new Response(null, { status: 304, headers });
+    }
+    headers.set("content-length", String(size));
+    return new Response(head ? null : body, { status: 200, headers });
+  }
+  headers.set("content-range", "bytes " + range.start + "-" + range.end + "/" + size);
+  headers.set("content-length", String(range.end - range.start + 1));
+  return new Response(head ? null : body.slice(range.start, range.end + 1), {
+    status: 206,
+    headers,
+  });
+}
+
 async function withHeaders(resp, pathname) {
   const h = new Headers(resp.headers);
   const ct = h.get("content-type") || "";
   if (/^text\/(html|css)|javascript/.test(ct) && !/charset/i.test(ct)) {
     h.set("content-type", ct + "; charset=utf-8");
   }
-  if (resp.status === 200) {
+  if (resp.status === 200 || resp.status === 206) {
     if (pathname.startsWith("/fonts/")) {
       h.set("cache-control", "public, max-age=31536000, immutable");
     } else if (
@@ -199,6 +270,10 @@ async function handle(request, env, url) {
   ) {
     url.pathname = targetClean;
     return Response.redirect(url.toString(), 301);
+  }
+
+  if (MEDIA_RE.test(url.pathname)) {
+    return serveMedia(request, env);
   }
 
   const route = ROUTES[url.pathname];
